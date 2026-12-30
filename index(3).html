@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ДОСТУП: 06</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0d10;--panel:#14181d;--line:#343b43;--silver:#d7dde3;--muted:#9ba5af;--accent:#e7edf2}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#202832 0,#0b0d10 55%);color:var(--silver);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;display:grid;place-items:center;padding:22px}
+main{width:min(100%,620px);background:rgba(20,24,29,.96);border:1px solid var(--line);border-radius:20px;padding:clamp(22px,5vw,38px);box-shadow:0 20px 70px #0008}
+.kicker{font-size:12px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase}.rule{height:1px;background:var(--line);margin:18px 0 24px}
+h1{font-size:clamp(25px,6vw,36px);letter-spacing:.08em;margin:8px 0 4px}h2{font-size:21px;margin:0 0 14px}p{color:#c0c8d0}.muted{color:var(--muted)}.count{font-size:13px;color:var(--muted);margin-bottom:12px}
+input{width:100%;padding:15px 16px;border:1px solid #48515b;border-radius:10px;background:#0d1115;color:#fff;font-size:16px;outline:none}
+input:focus{border-color:#c5ced7}button{width:100%;margin-top:13px;padding:14px 18px;border:1px solid #d5dce3;border-radius:10px;background:#dce2e8;color:#101419;font-size:15px;font-weight:700;cursor:pointer}
+button.secondary{background:transparent;color:var(--silver);border-color:#4a535d}.feedback{min-height:28px;margin-top:12px;font-size:14px}.word{font-size:24px;letter-spacing:.08em;text-align:center;padding:15px;border:1px solid #59636e;border-radius:12px;margin:18px 0;color:#fff}
+.hidden{display:none}.hint{border-left:2px solid #7d8995;padding:8px 13px;color:#aeb8c2;font-size:14px;margin-top:14px}.footer{margin-top:24px;font-size:12px;color:#77828d;text-align:center}
+</style>
+</head>
+<body><main>
+<div class="kicker">Новогодний квест · 2026</div><h1>ДОСТУП: 06</h1><div class="muted">Девять испытаний. Девять слов. Одна разгадка.</div><div class="rule"></div>
+<section id="intro"><h2>Начни своё приключение</h2><p>Ответь на девять вопросов, основанных на Библии в Синодальном переводе. За каждый правильный ответ ты получишь слово. Сохрани их: они понадобятся в финале.</p><button id="start">Начать испытания</button></section>
+<section id="game" class="hidden"><div class="count" id="count"></div><h2 id="question"></h2><p class="muted" id="reference"></p><input id="answer" autocomplete="off" placeholder="Твой ответ"><button id="check">Ответить</button><div class="feedback" id="feedback"></div><div id="earned" class="hidden"><div class="word" id="word"></div><button id="next">Следующее испытание</button></div><button class="secondary" id="hintBtn">Показать подсказку</button><div id="hint" class="hint hidden"></div></section>
+<section id="final" class="hidden"><h2>Последняя загадка</h2><p>Какую общую группу по значению образуют все девять полученных слов?</p><div class="hint">Подсказка: Галатам 5:22–23. Именно там перечислено то, что рождается в человеке под действием Святого Духа. Обрати внимание на название этого перечня.</div><input id="finalAnswer" placeholder="Введи ответ"><button id="finalCheck">Проверить ответ</button><div class="feedback" id="finalFeedback"></div></section>
+<section id="success" class="hidden"><h2>Испытания пройдены!</h2><p>Ты разгадала финальную загадку. Теперь вернись в Telegram и отправь боту код:</p><div class="word">GIFT27</div><p class="muted">После этого бот попросит электронную почту для получения подарка.</p><a href="https://t.me/severin_gift_bot"><button>Вернуться в Telegram</button></a></section>
+<div class="footer">SEVERIN · Сохраняй спокойствие и внимательность</div>
+</main>
+<script>
+const tasks=[
+{q:"Что, согласно Писанию, никогда не перестаёт?",r:"1 Коринфянам 13:8",a:["любовь"],w:"Любовь",h:"Это главное христианское отношение к Богу и ближнему."},
+{q:"Иисус говорит ученикам, что Его слова должны пребывать в них, чтобы их внутреннее состояние стало совершенным. Какое чувство Он желает видеть совершенным?",r:"Иоанна 15:11",a:["радость"],w:"Радость",h:"Это чувство противопоставляют печали."},
+{q:"Что именно Иисус оставляет Своим ученикам и даёт им?",r:"Иоанна 14:27",a:["мир"],w:"Мир",h:"Это состояние противоположно тревоге и вражде."},
+{q:"Как называется способность терпеливо переносить трудности и обиды?",r:"Колоссянам 3:12",a:["долготерпение"],w:"Долготерпение",h:"Слово начинается с «долго-»."},
+{q:"Какое качество Бога Павел противопоставляет строгости?",r:"Римлянам 11:22",a:["благость"],w:"Благость",h:"Это доброта и благосклонность."},
+{q:"Какими должны быть люди по отношению к другим, подобно Небесному Отцу?",r:"Луки 6:36",a:["милосердными","милосердный","милосердие"],w:"Милосердие",h:"Речь о сострадании и готовности проявлять доброту к нуждающимся."},
+{q:"Что есть осуществление ожидаемого и уверенность в невидимом?",r:"Евреям 11:1",a:["вера"],w:"Вера",h:"Так начинается определение в Послании к Евреям."},
+{q:"Кто, согласно словам Христа, наследует землю?",r:"Матфея 5:5",a:["кроткие","кроткий","кротость"],w:"Кротость",h:"Это противоположность гордости и грубости."},
+{q:"Как называется способность контролировать свои желания и поступки, не поддаваясь каждому своему порыву?",r:"1 Коринфянам 9:25",a:["воздержание"],w:"Воздержание",h:"Это умение владеть собой."}
+];
+let index=0;
+const $=id=>document.getElementById(id);
+function show(id){["intro","game","final","success"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+function norm(s){return s.toLocaleLowerCase("ru").replace(/ё/g,"е").replace(/[^а-яa-z]/g,"")}
+function render(){const t=tasks[index];$("count").textContent=`Испытание ${index+1} из 9`;$("question").textContent=t.q;$("reference").textContent=t.r;$("answer").value="";$("feedback").textContent="";$("earned").classList.add("hidden");$("hint").classList.add("hidden")}
+$("start").onclick=()=>{show("game");render()};
+$("check").onclick=()=>{const t=tasks[index];if(t.a.map(norm).includes(norm($("answer").value))){$("feedback").textContent="Верно! Получено слово:";$("word").textContent=t.w;$("earned").classList.remove("hidden");$("check").disabled=true;$("check").style.opacity=".4"}else{$("feedback").textContent="Пока неверно. Попробуй ещё раз."}};
+$("hintBtn").onclick=()=>{$("hint").textContent=tasks[index].h;$("hint").classList.remove("hidden")};
+$("next").onclick=()=>{index++;$("check").disabled=false;$("check").style.opacity="1";if(index<tasks.length)render();else show("final")};
+$("finalCheck").onclick=()=>{if(norm($("finalAnswer").value)==="плодыдуха"){$("finalFeedback").textContent="Ответ верный!";show("success")}else $("finalFeedback").textContent="Не совсем. Вспомни Галатам 5:22–23."};
+$("answer").addEventListener("keydown",e=>{if(e.key==="Enter")$("check").click()});
+$("finalAnswer").addEventListener("keydown",e=>{if(e.key==="Enter")$("finalCheck").click()});
+</script></body></html>
